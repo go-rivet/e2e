@@ -1,0 +1,31 @@
+skip
+
+# Test: namespaced task
+rivet
+cmp stdout expect
+
+-- Taskfile.yml --
+---
+version: 42
+tasks:
+  default:
+    cmds:
+      - task: ::message
+---
+version: 42
+namespace: some:tasks
+tasks:
+  message:
+    cmds:
+      - cmd: echo "Hello from some namespace task"
+---
+version: 42
+namespace: some:other:tasks
+tasks:
+  message:
+    cmds:
+      - cmd: echo "Hello from other other namespace task"
+
+-- expect --
+Hello from some namespace task
+Hello from other namespace task

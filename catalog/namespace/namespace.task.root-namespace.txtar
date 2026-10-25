@@ -1,0 +1,27 @@
+
+# Test: namespace root 
+rivet tasks:example
+cmp stdout expect
+
+-- Taskfile.yml --
+---
+version: 42
+tasks:
+  message:
+    cmds:
+      - cmd: echo "Hello from root task"
+---
+version: 42
+namespace: tasks
+tasks:
+  message:
+    cmds:
+      - cmd: echo "Hello from namespace task"
+  example:
+    cmds:
+      - task: message
+      - task: :message
+
+-- expect --
+Hello from namespace task
+Hello from root task

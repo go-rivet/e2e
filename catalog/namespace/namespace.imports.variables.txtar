@@ -1,0 +1,29 @@
+skip
+
+# Test: namespaced imports 
+rivet
+cmp stdout expect
+
+-- Taskfile.yml --
+version: 42
+imports:
+  - uri: common/util
+    as: util
+    vars:
+      message: Hello World!
+tasks:
+  default:
+    cmds:
+      - task: util:message
+
+-- common/util/Taskfile.yml --
+version: 42
+vars:
+  message: Hello?
+tasks:
+  message:
+    cmds:
+      - cmd: echo "{{message}}"
+
+-- expect --
+Hello World!

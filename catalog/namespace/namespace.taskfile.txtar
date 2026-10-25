@@ -1,0 +1,22 @@
+
+# Test: namespaced taskfiles 
+rivet
+cmp stdout expect
+
+-- Taskfile.yml --
+version: 42
+tasks:
+  default:
+    cmds:
+      - task: project:util:message
+
+-- common/util/Taskfile.yml --
+version: 42
+namespace: project:util
+tasks:
+  message:
+    cmds:
+      - cmd: echo "Hello World!"
+
+-- expect --
+Hello World!

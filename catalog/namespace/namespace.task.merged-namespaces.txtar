@@ -1,0 +1,37 @@
+skip
+
+# Test: namespaced merged 
+rivet
+cmp stdout expect
+
+-- Taskfile.yml --
+---
+version: 42
+tasks:
+  default:
+    cmds:
+      - task: some:tasks:message
+---
+version: 42
+namespace: some:tasks
+vars:
+  ns: '{{NAMESPACE}}'
+tasks:
+  message:
+    cmds:
+      - task: hello
+      - task: world
+  hello:
+    cmds:
+      - cmd: echo "Hello ({{ns}})"
+---
+version: 42
+namespace: some:tasks
+tasks:
+  world:
+    cmds:
+      - cmd: echo "World! ({{ns}})"
+
+-- expect --
+Hello (some:tasks)
+World! (some:tasks)
