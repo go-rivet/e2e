@@ -8,17 +8,19 @@ stdout 'task-b done'
 exec bash check-spans.sh otel.log
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   task-a:
-    deps: [shared-dep]
+    deps: 
+      - task: shared-dep
     cmds:
       - task: shared-sub
       - echo "task-a done"
 
   task-b:
-    deps: [shared-dep]
+    deps: 
+      - task: shared-dep
     cmds:
       - task: shared-sub
       - echo "task-b done"

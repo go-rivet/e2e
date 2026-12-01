@@ -14,7 +14,7 @@ cmp stderr expect_stderr
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 interval: 1200ms
 tasks:
   default:

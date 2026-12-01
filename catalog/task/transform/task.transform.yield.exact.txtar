@@ -29,14 +29,16 @@ stdout '-> file_exact.out'
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   exact:
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: yields
-        cmd: echo "-> {{.ITEM}}"
+      - lua: |
+          for _, file in ipairs(ctx.generates) do
+            print("-> " .. file)
+          end
       - touch file_{{.TASK}}.out
     transform:
       matches:

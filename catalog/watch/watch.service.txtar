@@ -36,7 +36,7 @@ grep -count=1 'Wait for signal'
 
 -- Taskfile.yml --
 
-version: '3'
+version: '42'
 tasks:
   provision:
     cmds:
@@ -51,7 +51,7 @@ tasks:
       - task: provision
       - go build -o ./out/ service.go
   run:
-    deps: [run:service]
+    deps: [{task: "run:service"}]
     watch: true
     sources:
       - 'watch.file'

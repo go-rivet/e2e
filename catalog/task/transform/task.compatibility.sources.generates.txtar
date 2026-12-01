@@ -22,16 +22,20 @@ stdout ''
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   globstar:
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: sources
-        cmd: echo "source -> {{.ITEM}}"
-      - for: generates
-        cmd: echo "generate -> {{.ITEM}}"
+      - lua: |
+          for _, file in ipairs(ctx.sources) do
+            print("source -> " .. file)
+          end
+      - lua: |
+          for _, file in ipairs(ctx.generates) do
+            print("generate -> " .. file)
+          end
       - touch file_{{.TASK}}.out
     sources:
       - ./**/*.txt 

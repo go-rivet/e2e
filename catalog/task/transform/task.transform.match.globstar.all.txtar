@@ -30,14 +30,16 @@ stdout '-> sub/dir/file_5.txt'
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   globstarall:
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: matches
-        cmd: echo "-> {{.ITEM}}"
+      - lua: |
+          for _, file in ipairs(ctx.sources) do
+            print("-> " .. file)
+          end
       - touch file_{{.TASK}}.out
     transform:
       matches:

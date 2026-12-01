@@ -21,14 +21,16 @@ stdout '-> file_2.txt'
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   yield-none:
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: matches
-        cmd: echo "-> {{.ITEM}}"
+      - lua: |
+          for _, file in ipairs(ctx.sources) do
+            print("-> " .. file)
+          end
     transform:
       matches:
         - file_*.txt 

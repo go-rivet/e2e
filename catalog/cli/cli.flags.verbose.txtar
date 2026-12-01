@@ -35,7 +35,7 @@ cmp stderr stderr-verbose-trace.txt
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   default:

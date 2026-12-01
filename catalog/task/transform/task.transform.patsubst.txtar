@@ -54,7 +54,7 @@ stdout ' ->> fubar.txt'
 
 
 -- Taskfile.yml --
-version: '3'
+version: '42'
 
 tasks:
   subst:
@@ -64,8 +64,11 @@ tasks:
       #  - '**/*.old'
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: transform
-        cmd: echo "{{.MATCH}} -> {{.YIELD}}"; cp {{.MATCH}} {{.YIELD}}
+      - lua: |
+          for _, pair in ipairs(ctx.transform) do
+            print(pair.MATCH .. " -> " .. pair.YIELD)
+            rivet.cmd("cp " .. rivet.fn.shellQuote(pair.MATCH) .. " " .. rivet.fn.shellQuote(pair.YIELD))
+          end
   combined:
     transform:
       subst: '%.old:%.new'
@@ -75,12 +78,20 @@ tasks:
         - fubar.txt
     cmds:
       - echo "Task {{.TASK}} runs"
-      - for: transform
-        cmd: echo "{{.MATCH}} -> {{.YIELD}}"; cp {{.MATCH}} {{.YIELD}}
-      - for: matches
-        cmd: echo "{{.ITEM}} ->>" 
-      - for: yields
-        cmd: echo " ->> {{.ITEM}}"; touch {{.ITEM}}
+      - lua: |
+          for _, pair in ipairs(ctx.transform) do
+            print(pair.MATCH .. " -> " .. pair.YIELD)
+            rivet.cmd("cp " .. rivet.fn.shellQuote(pair.MATCH) .. " " .. rivet.fn.shellQuote(pair.YIELD))
+          end
+      - lua: |
+          for _, file in ipairs(ctx.sources) do
+            print(file .. " ->>")
+          end
+      - lua: |
+          for _, file in ipairs(ctx.generates) do
+            print(" ->> " .. file)
+            rivet.cmd("touch " .. rivet.fn.shellQuote(file))
+          end
         
 -- file_1.old --
 -- file_2.old --
