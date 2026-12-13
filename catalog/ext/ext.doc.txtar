@@ -1,0 +1,41 @@
+# Documentation extensions do not interfere with task execution.
+rivet
+stdout '^Hello from Rivet$'
+
+-- Taskfile.yml --
+version: 42
+
+ext:
+  dev.go-rivet/doc:
+    content: "# Project\n\nExample Taskfile documentation."
+    instructions: "Run the default task."
+    examples:
+      - rivet
+
+vars:
+  GREETING:
+    sh: printf Hello
+    ext:
+      dev.go-rivet/doc:
+        content: "The greeting."
+        examples:
+          - Hello
+
+tasks:
+  default:
+    ext:
+      dev.go-rivet/doc:
+        content: "# Greeting\n\nPrints a greeting."
+        instructions: "Run this task to print the greeting."
+        examples:
+          - task: default
+    vars:
+      SUBJECT:
+        sh: printf Rivet
+        ext:
+          dev.go-rivet/doc:
+            content: "The greeting recipient."
+            examples:
+              - Rivet
+    cmds:
+      - echo "{{.GREETING}} from {{.SUBJECT}}"
